@@ -1,0 +1,10 @@
+<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;color:#172b3a;line-height:1.6">
+    <div style="background:#102b3f;color:white;padding:22px 26px;border-radius:12px 12px 0 0"><h2 style="margin:0;color:white">StayFinder</h2><p style="margin:5px 0 0;color:#dce8e7">A better way to find your stay</p></div>
+    <div style="padding:26px;border:1px solid #e7eceb;border-top:0;border-radius:0 0 12px 12px">
+        <h2>Hello {{ visitor_name }},</h2><p>Your visit request has been submitted successfully.</p>
+        <p><strong>Visit date:</strong> {{ visit_date }}<br><strong>Number of people:</strong> {{ people_count }}</p>
+        <h3>Recommended PGs</h3>
+        {% for pg in pg_list %}<div style="padding:13px;border:1px solid #e7eceb;border-radius:9px;margin:10px 0"><strong>{{ pg.name }}</strong><br>Monthly rent: ₹{{ pg.monthly_rent }} · Available beds: {{ pg.available_beds }}</div>{% endfor %}
+        <p>Thank you for choosing StayFinder!</p>
+    </div>
+</div>

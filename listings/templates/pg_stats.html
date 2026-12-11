@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}PG insights | StayFinder{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">StayFinder insights</span><h1>PG market snapshot</h1><p>A quick overview of listed properties and monthly rent.</p></div></section>
+<section class="section-sm"><div class="container">
+    <div class="stats-grid">
+        <div class="stat-card"><span>TOTAL PG LISTINGS</span><strong>{{ stats.monthly_rent__count|default:0 }}</strong></div>
+        <div class="stat-card"><span>AVERAGE MONTHLY RENT</span><strong>₹{{ stats.monthly_rent__avg|floatformat:0 }}</strong></div>
+        <div class="stat-card"><span>LOWEST MONTHLY RENT</span><strong>₹{{ stats.monthly_rent__min|floatformat:0 }}</strong></div>
+    </div>
+    <div class="panel"><h2 style="font-size:25px">Locality-wise listings</h2><p>Areas with available PG properties.</p>
+    {% for locality in localities %}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)"><div><strong style="color:var(--navy)">{{ locality.name }}</strong><div style="font-size:12px;color:var(--muted)">{{ locality.city }}</div></div><span class="pill">{{ locality.pg_count }} PGs</span></div>
+    {% empty %}<p>No locality data available.</p>{% endfor %}
+    </div>
+</div></section>
+{% endblock %}

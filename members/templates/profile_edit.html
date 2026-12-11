@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}My profile | StayFinder{% endblock %}
+{% block content %}
+<div class="container"><div class="form-shell">
+    <span class="eyebrow">Your account</span><h1>Profile details</h1><p class="form-intro">Keep your contact information up to date.</p>
+    {% if user.profile.photo %}<img src="{{ user.profile.photo.url }}" alt="Profile photo" style="width:88px;height:88px;object-fit:cover;border-radius:50%;margin-bottom:18px">{% endif %}
+    <form method="POST" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary" type="submit">Save profile →</button></form>
+    <div class="form-links"><a href="{% url 'dashboard' %}">← Back to dashboard</a></div>
+</div></div>
+{% endblock %}

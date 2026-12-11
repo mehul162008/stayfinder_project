@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Plan a property visit | StayFinder{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="form-shell">
+        <span class="eyebrow">StayFinder</span><h1>Plan a property visit</h1><p class="form-intro">Share your details and preferred date. We’ll take it from there.</p>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Submit visit request →</button>
+        </form>
+        <div style="margin-top:13px"><a class="btn btn-outline" href="{% url 'pg_list' %}">Back to listings</a></div>
+    </div>
+</div>
+{% endblock %}

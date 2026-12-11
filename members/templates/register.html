@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Create account | StayFinder{% endblock %}
+{% block content %}
+<div class="container"><div class="form-shell">
+    <span class="eyebrow">Join StayFinder</span><h1>Create your account</h1><p class="form-intro">A few details to get you started.</p>
+    {% if msg %}<div class="alert alert-success">{{ msg }}</div>{% endif %}
+    <form method="POST">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary" type="submit">Create account →</button>
+    </form>
+    <div class="form-links"><span>Already registered?</span><a href="{% url 'login' %}">Log in</a></div>
+</div></div>
+{% endblock %}

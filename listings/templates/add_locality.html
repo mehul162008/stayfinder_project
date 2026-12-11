@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Add a locality | StayFinder{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="form-shell">
+        <span class="eyebrow">StayFinder</span><h1>Add a locality</h1><p class="form-intro">Add the neighbourhood where your property is located.</p>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Add locality →</button>
+        </form>
+        <div style="margin-top:13px"><a class="btn btn-outline" href="{% url 'pg_list' %}">Back to listings</a></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StayFinder | Find your place to feel at home{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark">⌂</span>StayFinder</a>
+        <button class="menu-toggle" type="button" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'pg_list' %}">Explore PGs</a>
+            <a href="{% url 'pg_search' %}">Find a PG</a>
+            <a href="{% url 'locality_overview' %}">Localities</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+                <a href="{% url 'profile_edit' %}">My Profile</a>
+            {% endif %}
+        </nav>
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <span class="nav-user">
+                    {% if user.profile.photo %}<img class="avatar" src="{{ user.profile.photo.url }}" alt="Profile photo">{% else %}<span class="avatar" style="display:grid;place-items:center;background:#e7f2ee;color:#087e78;font-weight:800;">{{ user.username|first|upper }}</span>{% endif %}
+                    Hi, {{ user.first_name|default:user.username }}
+                </span>
+                <a class="btn btn-dark btn-sm" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="btn btn-outline btn-sm" href="{% url 'login' %}">Log in</a>
+                <a class="btn btn-primary btn-sm" href="{% url 'register' %}">Get started</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div><a class="brand" href="{% url 'home' %}"><span class="brand-mark">⌂</span>StayFinder</a><p>Find a space that fits your life. Explore comfortable PGs and hostels in the neighbourhoods you love.</p></div>
+            <div class="footer-links">
+                <a href="{% url 'home' %}">Home</a><a href="{% url 'pg_list' %}">PG Listings</a><a href="{% url 'visit_request' %}">Request a Visit</a><a href="{% url 'pg_stats' %}">Insights</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 StayFinder. Made to help you feel at home.</div>
+    </div>
+</footer>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}List a new PG | StayFinder{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="form-shell">
+        <span class="eyebrow">StayFinder</span><h1>List a new PG</h1><p class="form-intro">Add the property details so people can discover your stay.</p>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Save PG →</button>
+        </form>
+        <div style="margin-top:13px"><a class="btn btn-outline" href="{% url 'pg_list' %}">Back to listings</a></div>
+    </div>
+</div>
+{% endblock %}

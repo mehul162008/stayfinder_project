@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Update PG details | StayFinder{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="form-shell">
+        <span class="eyebrow">StayFinder</span><h1>Update PG details</h1><p class="form-intro">Make changes to the property information below.</p>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Update PG →</button>
+        </form>
+        <div style="margin-top:13px">{% if pg %}<a class="btn btn-outline" href="{% url 'pg_detail' pg.id %}">Cancel</a>{% else %}<a class="btn btn-outline" href="{% url 'pg_list' %}">Back to listings</a>{% endif %}</div>
+    </div>
+</div>
+{% endblock %}

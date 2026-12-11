@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Nearby PGs | StayFinder{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">Explore nearby</span>
+        <h1>Find PGs Near You</h1>
+        <p>Discover accommodation closest to your location.</p>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+
+        <div class="panel">
+            <form method="GET">
+                <label>Latitude</label>
+                <input type="text" name="lat" value="{{ lat|default:'23.07039' }}" required>
+
+                <label>Longitude</label>
+                <input type="text" name="lng" value="{{ lng|default:'72.52007' }}" required>
+
+                <label>Radius (KM)</label>
+                <input type="text" name="radius_km" value="{{ radius_km|default:'5' }}" required>
+
+                <button type="submit" class="btn btn-primary" style="margin-top:15px">
+                    Search Nearby PGs
+                </button>
+            </form>
+        </div>
+
+        {% if error %}
+            <p style="margin-top:20px;color:red">{{ error }}</p>
+        {% endif %}
+
+        <div style="margin-top:30px">
+            <h2>Nearby PG Results</h2>
+
+            {% if pgs %}
+                <div class="property-grid">
+                    {% for pg in pgs %}
+                        <div class="panel">
+                            <h3>{{ pg.name }}</h3>
+                            <p>{{ pg.locality.name }}, {{ pg.locality.city }}</p>
+                            <p>Monthly Rent: ₹{{ pg.monthly_rent }}</p>
+                            <p>Available Beds: {{ pg.available_beds }}</p>
+                            <strong>{{ pg.distance_km }} km away</strong>
+
+                            <a href="{% url 'pg_detail' pg.id %}"
+                               class="btn btn-primary"
+                               style="margin-top:15px">
+                                View Details
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                {% if not error %}
+                    <p>No PGs found within this radius.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

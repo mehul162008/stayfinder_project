@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Owner dashboard | StayFinder{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container dashboard-head"><div><span class="eyebrow">Your workspace</span><h1>Owner dashboard</h1><p>Manage your properties and keep availability up to date.</p></div><a class="btn btn-primary" href="{% url 'add_pg' %}">+ Add a PG</a></div></section>
+<section class="section-sm"><div class="container">
+    <div class="stats-grid"><div class="stat-card"><span>MY LISTINGS</span><strong>{{ pgs|length }}</strong></div><div class="stat-card"><span>AVAILABLE BEDS</span><strong>{{ total_beds }}</strong></div><div class="stat-card"><span>ACCOUNT TYPE</span><strong style="font-size:20px">Owner</strong></div></div>
+    <div class="section-head"><div><h2>My PG listings</h2><p>Review and manage your properties.</p></div></div>
+    <div class="pg-grid">
+    {% for pg in pgs %}
+        <article class="pg-card"><div class="pg-image-wrap">{% if pg.photo %}<img class="pg-image" src="{{ pg.photo.url }}" alt="{{ pg.name }}">{% else %}<img class="pg-image" src="/media/pg_photos/modern-studio-apartment-design-with-bedroom-living-space.jpg" alt="Comfortable modern PG room">{% endif %}</div><div class="pg-card-body"><div class="pg-location">{{ pg.locality.name }}, {{ pg.locality.city }}</div><div class="pg-title-row"><h3>{{ pg.name }}</h3><div class="rent">₹{{ pg.monthly_rent }}<small>/mo</small></div></div><div class="pg-meta"><span>{{ pg.available_beds }} beds available</span><span>{{ pg.gender_type }}</span></div><div class="pg-card-foot"><a class="btn btn-light btn-sm" href="{% url 'pg_detail' pg.id %}">View</a><div class="inline-actions"><a class="btn btn-outline btn-sm" href="{% url 'edit_pg' pg.id %}">Edit</a><a class="btn btn-danger btn-sm" href="{% url 'delete_pg' pg.id %}">Delete</a></div></div></div></article>
+    {% empty %}<div class="empty-state" style="grid-column:1/-1"><h3>No properties yet</h3><p>Add your first PG listing to get started.</p><a class="btn btn-primary" href="{% url 'add_pg' %}">Add a PG</a></div>{% endfor %}
+    </div>
+</div></section>
+{% endblock %}

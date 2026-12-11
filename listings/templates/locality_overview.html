@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Explore localities | StayFinder{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">Find your neighbourhood</span><h1>Explore localities</h1><p>See the PG options available across different areas.</p></div></section>
+<section class="section-sm"><div class="container">
+    {% for locality in localities %}
+    <div class="panel" style="margin-bottom:18px">
+        <div class="section-head" style="margin-bottom:16px"><div><h2 style="font-size:24px">{{ locality.name }}</h2><p>{{ locality.city }}</p></div><span class="pill">{{ locality.pg_set.all|length }} properties</span></div>
+        {% for pg in locality.pg_set.all %}
+            <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><div><strong style="color:var(--navy)">{{ pg.name }}</strong><div style="font-size:12px;color:var(--muted)">{{ pg.gender_type }} · {{ pg.available_beds }} beds available</div></div><div style="text-align:right"><strong>₹{{ pg.monthly_rent }}</strong><div><a href="{% url 'pg_detail' pg.id %}" style="font-size:12px;color:var(--teal-dark);font-weight:800">View details →</a></div></div></div>
+        {% empty %}<p>No PG available in this locality.</p>{% endfor %}
+    </div>
+    {% empty %}<div class="empty-state"><h3>No localities added</h3><p>Locality information will appear here once available.</p></div>{% endfor %}
+</div></section>
+{% endblock %}

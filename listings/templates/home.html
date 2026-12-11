@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}StayFinder | Your next place starts here{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="eyebrow">A better way to find your stay</span>
+            <h1>Your next place<br>to feel <span>at home.</span></h1>
+            <p class="lead">Discover thoughtfully listed PGs and hostels that match your budget, lifestyle and favourite neighbourhood.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{% url 'pg_list' %}">Explore available PGs <span>→</span></a>
+                <a class="btn btn-outline" href="{% url 'visit_request' %}">Schedule a visit</a>
+            </div>
+            <div class="hero-proof">
+                <div class="proof-item"><strong>Easy</strong><span>to explore</span></div>
+                <div class="proof-item"><strong>Local</strong><span>neighbourhoods</span></div>
+                <div class="proof-item"><strong>Clear</strong><span>monthly pricing</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img class="hero-photo" src="/media/pg_photos/3d-rendering-beautiful-comtemporary-luxury-bedroom-suite-hotel-with-tv.jpg" alt="Bright modern PG bedroom">
+            <div class="hero-float"><strong>A space that feels right</strong><span>Start exploring your next stay today.</span></div>
+        </div>
+    </div>
+</section>
+<div class="container">
+    <form class="search-panel" method="GET" action="{% url 'pg_search' %}">
+        <div><label class="field-label">LOCATION OR PG NAME</label><input type="text" name="q" placeholder="Try a locality or property name"></div>
+        <div><label class="field-label">GENDER PREFERENCE</label><select name="gender"><option value="">Any</option><option value="Boys">Boys</option><option value="Girls">Girls</option><option value="Any">Any</option></select></div>
+        <div><label class="field-label">MAXIMUM MONTHLY RENT</label><input type="number" name="max_rent" placeholder="e.g. 10000"></div>
+        <div style="display:flex;align-items:end"><button class="btn btn-primary" type="submit">Search PGs →</button></div>
+    </form>
+</div>
+<section class="section">
+    <div class="container">
+        <div class="section-head"><div><span class="eyebrow">Why StayFinder</span><h2>Find your fit, without the fuss.</h2></div><p>From browsing to planning a visit, everything you need to shortlist your next stay is in one place.</p></div>
+        <div class="feature-grid">
+            <article class="feature"><div class="feature-icon">⌕</div><h3>Search with ease</h3><p>Explore PGs by name, locality, gender preference and monthly rent.</p></article>
+            <article class="feature"><div class="feature-icon">⌂</div><h3>Know the neighbourhood</h3><p>View locality information and compare available properties.</p></article>
+            <article class="feature"><div class="feature-icon">♡</div><h3>Plan a visit</h3><p>Send a visit request and take the next step towards your new stay.</p></article>
+        </div>
+    </div>
+</section>
+<section class="section-sm" style="background:#edf4f1">
+    <div class="container section-head"><div><span class="eyebrow">Ready when you are</span><h2>Let’s find your next address.</h2><p>Explore available properties and compare what works for you.</p></div><a class="btn btn-primary" href="{% url 'pg_list' %}">Browse all PGs →</a></div>
+</section>
+{% endblock %}

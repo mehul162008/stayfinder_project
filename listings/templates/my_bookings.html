@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>My Bookings</h2>
+
+    {% if bookings %}
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>PG Name</th>
+                <th>Locality</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Booking Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.pg.name }}</td>
+                <td>{{ booking.pg.locality.name }}, {{ booking.pg.locality.city }}</td>
+                <td>₹{{ booking.token_amount }}</td>
+                <td>{{ booking.status }}</td>
+                <td>{{ booking.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>No bookings found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

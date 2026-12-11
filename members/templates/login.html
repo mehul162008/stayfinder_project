@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Log in | StayFinder{% endblock %}
+{% block content %}
+<div class="container"><div class="form-shell narrow">
+    <span class="eyebrow">Welcome back</span><h1>Log in to StayFinder</h1><p class="form-intro">Access your account and continue your search.</p>
+    {% if msg %}<div class="alert alert-error">{{ msg }}</div>{% endif %}
+    <form method="POST">{% csrf_token %}
+        <p><label for="email">Email address</label><input id="email" type="email" name="email" placeholder="you@example.com" required></p>
+        <p><label for="password">Password</label><input id="password" type="password" name="password" placeholder="Enter your password" required></p>
+        <button class="btn btn-primary" type="submit">Log in →</button>
+    </form>
+    <div class="form-links"><a href="{% url 'forgot_password' %}">Forgot password?</a><a href="{% url 'register' %}">Create an account</a></div>
+    <div style="display:flex;align-items:center;gap:12px;margin:23px 0;color:#98a6ad;font-size:11px"><span style="height:1px;background:var(--line);flex:1"></span>OR CONTINUE WITH<span style="height:1px;background:var(--line);flex:1"></span></div>
+    <form method="POST" action="{% url 'social:begin' 'google-oauth2' %}">{% csrf_token %}<button class="btn btn-outline" type="submit" style="width:100%">◎ &nbsp; Sign in with Google</button></form>
+</div></div>
+{% endblock %}

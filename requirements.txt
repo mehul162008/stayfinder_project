@@ -1,0 +1,7 @@
+Django==5.2.16
+django-jazzmin==3.0.5
+social-auth-app-django==8.2.0
+python-dotenv==1.2.2
+razorpay==2.0.1
+twilio==9.14.0
+Pillow==13.0.0

@@ -1,0 +1,165 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Secure Payment | StayFinder{% endblock %}
+
+{% block extra_head %}
+<style>
+.payment-section {
+    background: #f7faf9;
+    padding: 75px 20px;
+    min-height: 65vh;
+}
+.payment-card {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    border: 1px solid #e7efec;
+    box-shadow: 0 15px 45px rgba(20,60,53,.07);
+    text-align: center;
+}
+.payment-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e3f6eb;
+    color: #087e78;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+}
+.payment-card h1 {
+    color: #173b38;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+.payment-card p {
+    color: #71817e;
+    line-height: 1.6;
+}
+.payment-amount {
+    background: #f5faf8;
+    padding: 22px;
+    border-radius: 14px;
+    margin: 25px 0;
+}
+.payment-amount span {
+    display: block;
+    color: #71817e;
+    font-size: 13px;
+}
+.payment-amount strong {
+    display: block;
+    color: #087e78;
+    font-size: 34px;
+    margin-top: 5px;
+}
+.payment-button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #087e78;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.payment-button:hover {
+    background: #066761;
+}
+.payment-small {
+    font-size: 12px;
+    margin-top: 18px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="payment-section">
+    <div class="payment-card">
+
+        <div class="payment-icon">✓</div>
+
+        <h1>Complete Your Payment</h1>
+        <p>Your StayFinder booking is almost confirmed.</p>
+
+        <div class="payment-amount">
+            <span>Token Amount</span>
+            <strong>₹{{ booking.token_amount }}</strong>
+        </div>
+
+        <p><strong>Booking:</strong> #{{ booking.id }}</p>
+        <p><strong>PG:</strong> {{ booking.pg.name }}</p>
+
+        <button id="pay-button" class="payment-button" type="button">
+            Pay ₹{{ booking.token_amount }} Securely
+        </button>
+
+        <p class="payment-small">
+            Secure test payment powered by Razorpay.
+        </p>
+
+    </div>
+</section>
+
+<form id="payment-success-form"
+      method="POST"
+      action="{% url 'payment_success' booking.id %}"
+      style="display:none;">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="razorpay_payment_id" id="payment_id">
+    <input type="hidden" name="razorpay_order_id" id="order_id">
+    <input type="hidden" name="razorpay_signature" id="signature">
+
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+const options = {
+    key: "{{ razorpay_key|escapejs }}",
+    amount: "{{ order.amount }}",
+    currency: "{{ order.currency|escapejs }}",
+    name: "StayFinder",
+    description: "PG Booking Token",
+    order_id: "{{ order.id|escapejs }}",
+
+    handler: function (response) {
+        document.getElementById("payment_id").value =
+            response.razorpay_payment_id;
+
+        document.getElementById("order_id").value =
+            response.razorpay_order_id;
+
+        document.getElementById("signature").value =
+            response.razorpay_signature;
+
+        document.getElementById("payment-success-form").submit();
+    },
+
+    modal: {
+        ondismiss: function () {
+            window.location.href = "{% url 'payment_cancel' booking.id %}";
+        }
+    },
+
+    theme: {
+        color: "#087e78"
+    }
+};
+
+const razorpayCheckout = new Razorpay(options);
+
+document.getElementById("pay-button").addEventListener("click", function () {
+    razorpayCheckout.open();
+});
+</script>
+{% endblock %}

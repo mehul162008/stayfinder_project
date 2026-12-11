@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Delete PG | StayFinder{% endblock %}
+{% block content %}
+<div class="container"><div class="form-shell narrow">
+    <span class="eyebrow">Manage listing</span><h1 style="font-size:30px">Delete this PG?</h1>
+    <p>Are you sure you want to delete <strong>{{ pg.name }}</strong>? This action cannot be undone.</p>
+    <form method="POST">{% csrf_token %}<button class="btn btn-danger" type="submit">Yes, delete PG</button></form>
+    <div style="margin-top:14px"><a class="btn btn-outline" href="{% url 'pg_detail' pg.id %}">Keep this listing</a></div>
+</div></div>
+{% endblock %}
